@@ -1,0 +1,24 @@
+1. Synthetic plate plan: 9 assigned wells
+A1	blank	
+A2	standard	STD-1
+A3	control	QC-1
+B2	sample	S01
+C2	sample	S02
+D2	sample	S03
+E2	sample	S01
+F2	sample	S02
+G2	sample	S03
+Audit findings: 0
+
+2. Deliberately incorrect layout
+REVIEW edge_sample (row=1, col=1, label=X01): Sample is on the outer edge; review placement against your protocol.
+ERROR duplicate_position (row=1, col=1, label=): A position has more than one assignment.
+ERROR invalid_position (row=9, col=2, label=QC): Position is outside the 8 × 12 plate.
+ERROR insufficient_blanks (row=0, col=0, label=): Required blank count not met.
+ERROR insufficient_standards (row=0, col=0, label=): Required standard count not met.
+ERROR insufficient_controls (row=0, col=0, label=): Required control count not met.
+ERROR replicate_count (row=1, col=1, label=X01): Observed 1; expected 2.
+
+3. Synthetic instrument readings with a discrepancy
+ERROR missing_reading (row=3, col=6, label=C01): No reading for assigned well.
+REVIEW replicate_spread (row=3, col=4, label=T01): Replicate spread exceeds the researcher-defined threshold.

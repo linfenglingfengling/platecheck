@@ -1,0 +1,62 @@
+// Generated file, DON'T EDIT IT
+package "linfenglingfengling/platecheck"
+
+// Values
+pub fn audit(Array[Well], Policy) -> Array[Issue]
+
+pub fn audit_readings(Array[Well], Array[Reading], Double?) -> Array[Issue]
+
+pub fn format_issue(Issue) -> String
+
+pub fn plan(Array[String], Array[Well], Int32) -> Result[Array[Well], String]
+
+pub fn role_name(Role) -> String
+
+pub fn well_name(Well) -> String
+
+// Errors
+
+// Types and methods
+#derive(Eq)
+pub(all) struct Issue {
+  code : String
+  error : Bool
+  row : Int32
+  column : Int32
+  label : String
+  message : String
+}
+
+pub(all) struct Policy {
+  sample_replicates : Int32
+  min_blanks : Int32
+  min_standards : Int32
+  min_controls : Int32
+  warn_edge_samples : Bool
+}
+
+pub(all) struct Reading {
+  row : Int32
+  column : Int32
+  value : Double
+}
+
+#derive(Eq)
+pub(all) enum Role {
+  Sample
+  Blank
+  Standard
+  Control
+}
+
+#derive(Eq)
+pub(all) struct Well {
+  row : Int32
+  column : Int32
+  role : Role
+  label : String
+}
+
+// Type aliases
+
+// Traits
